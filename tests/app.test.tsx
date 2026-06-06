@@ -50,7 +50,7 @@ describe("App workflow", () => {
 
     const dialog = screen.getByRole("dialog", { name: "McMurray试验" });
     expect(within(dialog).getByText(/患者仰卧/)).toBeInTheDocument();
-    expect(within(dialog).getByAltText("McMurray试验示意图")).toHaveAttribute("src", "/assets/exam-guides/generated/meniscus-mcmurray.png");
+    expect(within(dialog).getByAltText("McMurray试验示意图")).toHaveAttribute("src", "assets/exam-guides/generated/meniscus-mcmurray.png");
     expect(within(dialog).getByText("来源已核对，待医生审核")).toBeInTheDocument();
     expect(within(dialog).getByText(/AAFP/)).toBeInTheDocument();
   });
@@ -69,7 +69,7 @@ describe("App workflow", () => {
     expect(within(dialog).queryByText(/按常规体格检查方法/)).not.toBeInTheDocument();
     expect(within(dialog).getByAltText("髌骨下极/上极压痛示意图")).toHaveAttribute(
       "src",
-      "/assets/exam-guides/generated/tendon-pole-tenderness.png"
+      "assets/exam-guides/generated/tendon-pole-tenderness.png"
     );
   });
 
@@ -79,8 +79,8 @@ describe("App workflow", () => {
 
     await user.click(screen.getByRole("button", { name: /膝关节/ }));
 
-    expect(screen.getByAltText("膝关节正面定位底图")).toHaveAttribute("src", "/assets/knee-map/knee-anterior.png");
-    expect(screen.getByAltText("膝关节背面定位底图")).toHaveAttribute("src", "/assets/knee-map/knee-posterior.png");
+    expect(screen.getByAltText("膝关节正面定位底图")).toHaveAttribute("src", "assets/knee-map/knee-anterior.png");
+    expect(screen.getByAltText("膝关节背面定位底图")).toHaveAttribute("src", "assets/knee-map/knee-posterior.png");
 
     await user.click(screen.getByRole("button", { name: "腘窝区" }));
     expect(screen.getByText("腘窝饱满/包块")).toBeInTheDocument();

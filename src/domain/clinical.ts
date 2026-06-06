@@ -429,7 +429,7 @@ const examGuides: ExamGuide[] = [
     ],
     positiveFinding: "诱发对应关节间隙疼痛、可触及/可闻弹响或卡顿，提示半月板病变可能；需结合病史、其他体查和影像判断。",
     cautions: ["急性明显肿胀、剧痛、疑似骨折/脱位或不能配合时避免强行旋转。", "单个特殊试验不能作为最终诊断依据。"],
-    diagramPath: "/assets/exam-guides/generated/meniscus-mcmurray.png",
+    diagramPath: "assets/exam-guides/generated/meniscus-mcmurray.png",
     imageAuditNote: placeholderImageAuditNote,
     sourceRefs: [aafpKneePainSource]
   }),
@@ -445,7 +445,7 @@ const examGuides: ExamGuide[] = [
     ],
     positiveFinding: "负重旋转时诱发关节间隙疼痛、卡顿或绞锁感，提示半月板病变可能。",
     cautions: ["不能负重、明显不稳、急性剧痛或跌倒风险高时不做该试验。", "检查者应全程保护，避免患者失衡。"],
-    diagramPath: "/assets/exam-guides/generated/meniscus-thessaly.png",
+    diagramPath: "assets/exam-guides/generated/meniscus-thessaly.png",
     imageAuditNote: placeholderImageAuditNote,
     sourceRefs: [aafpKneePainSource]
   }),
@@ -461,7 +461,7 @@ const examGuides: ExamGuide[] = [
     ],
     positiveFinding: "与健侧相比胫骨前移增加，或终末感变软/缺失，提示前交叉韧带损伤可能。",
     cautions: ["需与健侧比较；疼痛保护、肌肉紧张和急性肿胀会影响判断。", "疑似膝关节脱位或神经血管异常时先处理安全问题。"],
-    diagramPath: "/assets/exam-guides/generated/acl-lachman.png",
+    diagramPath: "assets/exam-guides/generated/acl-lachman.png",
     imageAuditNote: placeholderImageAuditNote,
     sourceRefs: [aafpKneePainSource, aptaLigamentSource]
   }),
@@ -477,7 +477,7 @@ const examGuides: ExamGuide[] = [
     ],
     positiveFinding: "局部韧带走行区疼痛、关节间隙开口增大或终末感异常，提示侧副韧带损伤可能。",
     cautions: ["急性外伤明显畸形、骨性压痛显著或疑似骨折/脱位时先行影像和安全评估。", "伸直位明显松弛需警惕复合韧带损伤。"],
-    diagramPath: "/assets/exam-guides/generated/cl-varus-valgus.png",
+    diagramPath: "assets/exam-guides/generated/cl-varus-valgus.png",
     imageAuditNote: placeholderImageAuditNote,
     sourceRefs: [aafpKneePainSource, aptaLigamentSource]
   }),
@@ -493,7 +493,7 @@ const examGuides: ExamGuide[] = [
     ],
     positiveFinding: "诱发熟悉的膝前痛、明显髌股摩擦痛或不适，可支持髌股关节受累；该试验刺激性较强，不能单独确诊。",
     cautions: ["避免用力过大；髌骨研磨/Clarke类试验假阳性较多，应结合下蹲痛、髌骨轨迹和功能表现判断。"],
-    diagramPath: "/assets/exam-guides/generated/pf-grind.png",
+    diagramPath: "assets/exam-guides/generated/pf-grind.png",
     imageAuditNote: placeholderImageAuditNote,
     sourceRefs: [aafpKneePainSource, aptaPatellofemoralSource]
   }),
@@ -514,7 +514,7 @@ const examGuides: ExamGuide[] = [
       "急性外伤后不能主动伸膝、可触及腱性缺损、髌骨位置异常、明显瘀斑肿胀或不能负重时，先排除髌腱/股四头肌腱断裂、髌骨骨折或脱位。",
       "触诊应轻柔并与健侧比较，不能把单点压痛单独作为最终诊断。"
     ],
-    diagramPath: "/assets/exam-guides/generated/tendon-pole-tenderness.png",
+    diagramPath: "assets/exam-guides/generated/tendon-pole-tenderness.png",
     imageAuditNote: placeholderImageAuditNote,
     sourceRefs: [aafpRunningInjuriesSource, josptPatellarTendinopathySource, aafpKneePainSource]
   })
@@ -563,7 +563,7 @@ function buildExamGuideForItem(item: ExamItem): ExamGuide {
     steps: protocol.steps,
     positiveFinding: protocol.positiveFinding,
     cautions: protocol.cautions,
-    diagramPath: `/assets/exam-guides/generated/${item.id}.png`,
+    diagramPath: `assets/exam-guides/generated/${item.id}.png`,
     imageAuditNote: placeholderImageAuditNote,
     sourceRefs: protocol.sourceRefs
   });

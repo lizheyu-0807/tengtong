@@ -730,7 +730,7 @@ function KneeViewPanel({
   onToggle: (id: string) => void;
 }) {
   const isAnterior = title === "正面";
-  const imagePath = isAnterior ? "/assets/knee-map/knee-anterior.png" : "/assets/knee-map/knee-posterior.png";
+  const imagePath = isAnterior ? "assets/knee-map/knee-anterior.png" : "assets/knee-map/knee-posterior.png";
   const altText = isAnterior ? "膝关节正面定位底图" : "膝关节背面定位底图";
 
   return (

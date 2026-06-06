@@ -128,7 +128,7 @@ describe("location-driven knee workflow", () => {
     expect(guide.title).toBe("McMurray试验");
     expect(guide.steps.length).toBeGreaterThan(2);
     expect(guide.positiveFinding).toContain("疼痛");
-    expect(guide.diagramPath).toBe("/assets/exam-guides/generated/meniscus-mcmurray.png");
+    expect(guide.diagramPath).toBe("assets/exam-guides/generated/meniscus-mcmurray.png");
     expect(guide.sourceRefs.length).toBeGreaterThan(0);
     expect(guide.sourceRefs.map((source) => source.title).join(" ")).toContain("AAFP");
     expect(guide.reviewStatus).toBe("source-checked");
@@ -158,7 +158,7 @@ describe("location-driven knee workflow", () => {
     expect(guide.steps.join(" ")).not.toContain("按常规体格检查方法完成该项目");
     expect(guide.positiveFinding).toContain("患者熟悉疼痛");
     expect(guide.cautions.join(" ")).toContain("不能主动伸膝");
-    expect(guide.diagramPath).toBe("/assets/exam-guides/generated/tendon-pole-tenderness.png");
+    expect(guide.diagramPath).toBe("assets/exam-guides/generated/tendon-pole-tenderness.png");
     expect(guide.reviewStatus).toBe("source-checked");
   });
 
@@ -177,7 +177,7 @@ describe("location-driven knee workflow", () => {
       expect(guide.sourceRefs.length, item.id).toBeGreaterThan(0);
       expect(guide.steps.length, item.id).toBeGreaterThanOrEqual(3);
       expect(steps, item.id).not.toContain("按常规体格检查方法完成该项目");
-      expect(guide.diagramPath, item.id).toBe(`/assets/exam-guides/generated/${item.id}.png`);
+      expect(guide.diagramPath, item.id).toBe(`assets/exam-guides/generated/${item.id}.png`);
       expect(guide.positiveFinding, item.id).not.toBe(item.positiveMeaning);
     }
   });
