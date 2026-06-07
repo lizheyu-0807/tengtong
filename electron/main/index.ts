@@ -8,6 +8,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 let mainWindow: BrowserWindow | null = null;
 let repositoryPromise: Promise<SqlJsCaseRepository> | null = null;
 
+if (app.isPackaged) {
+  process.env.SQL_JS_DIST_PATH = process.resourcesPath;
+}
+
 const getDatabasePath = (): string => path.join(app.getPath("userData"), "tengtong-knee-cases.sqlite");
 
 const getRepository = (): Promise<SqlJsCaseRepository> => {

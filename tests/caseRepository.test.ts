@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
 import { tmpdir } from "node:os";
-import { SqlJsCaseRepository } from "../src/storage/caseRepository";
+import { resolveSqlJsFilePath, SqlJsCaseRepository } from "../src/storage/caseRepository";
 import type { VisitCaseInput } from "../src/domain/clinical";
 
 const sampleInput: VisitCaseInput = {
@@ -58,5 +58,18 @@ describe("SqlJsCaseRepository", () => {
     const repo = await SqlJsCaseRepository.create(dbPath);
 
     expect(repo.databasePath).toBe(dbPath);
+  });
+
+  it("can resolve sql.js wasm files from a configured packaged resource directory", () => {
+    const originalDistPath = process.env.SQL_JS_DIST_PATH;
+    process.env.SQL_JS_DIST_PATH = "C:\\Program Files\\Tengtong\\resources";
+
+    expect(resolveSqlJsFilePath("sql-wasm.wasm")).toBe("C:\\Program Files\\Tengtong\\resources\\sql-wasm.wasm");
+
+    if (originalDistPath === undefined) {
+      delete process.env.SQL_JS_DIST_PATH;
+    } else {
+      process.env.SQL_JS_DIST_PATH = originalDistPath;
+    }
   });
 });

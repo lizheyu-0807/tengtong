@@ -175,8 +175,17 @@ export class SqlJsCaseRepository {
 
 async function loadSqlJs(): Promise<SqlJsStatic> {
   return initSqlJs({
-    locateFile: (file) => path.join(process.cwd(), "node_modules", "sql.js", "dist", file)
+    locateFile: (file) => resolveSqlJsFilePath(file)
   });
+}
+
+export function resolveSqlJsFilePath(file: string): string {
+  const configuredDistPath = process.env.SQL_JS_DIST_PATH;
+  if (configuredDistPath) {
+    return path.join(configuredDistPath, file);
+  }
+
+  return path.join(process.cwd(), "node_modules", "sql.js", "dist", file);
 }
 
 async function openDatabase(SQL: SqlJsStatic, databasePath: string): Promise<Database> {
